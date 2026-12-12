@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من سيربح المليون | النسخة التفاعلية</title>
+    <!-- خطوط عربية أنيقة مع بدائل نظامية سريعة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. المتغيرات والألوان الأساسية (هوية برنامج من سيربح المليون)
+           ========================================================================== */
+        :root {
+            --bg-deep: #020617;
+            --bg-royal: #071330;
+            --bg-radial-center: #112a68;
+            --gold-primary: #fbbf24;
+            --gold-bright: #fde047;
+            --gold-dark: #b45309;
+            --blue-border: #38bdf8;
+            --blue-box: rgba(9, 25, 67, 0.92);
+            --blue-box-hover: rgba(23, 55, 130, 0.95);
+            --orange-lock: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #b45309 100%);
+            --green-correct: linear-gradient(135deg, #15803d 0%, #22c55e 50%, #14532d 100%);
+            --red-wrong: linear-gradient(135deg, #b91c1c 0%, #ef4444 50%, #7f1d1d 100%);
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-main: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: radial-gradient(circle at 50% 35%, var(--bg-radial-center) 0%, var(--bg-royal) 48%, var(--bg-deep) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* إضاءة خلفية تشبه أضواء الاستوديو */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: 
+                repeating-conic-gradient(from 0deg at 50% 30%, rgba(56, 189, 248, 0.03) 0deg 10deg, transparent 10deg 20deg);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ==========================================================================
+           2. الشريط العلوي وأدوات التحكم
+           ========================================================================== */
+        .top-bar {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: rgba(2, 6, 23, 0.75);
+            border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+            backdrop-filter: blur(8px);
+        }
+
+        .brand-mini {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--gold-primary);
+            text-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
+        }
+
+        .top-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: rgba(15, 35, 85, 0.85);
+            border: 1.5px solid rgba(251, 191, 36, 0.5);
+            color: var(--text-light);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-family: var(--font-main);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.25s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(251, 191, 36, 0.2);
+            border-color: var(--gold-bright);
+            transform: translateY(-1px);
+        }
+
+        .icon-btn.danger {
+            border-color: rgba(239, 68, 68, 0.6);
+            color: #fca5a5;
+        }
+
+        .icon-btn.danger:hover {
+            background: rgba(239, 68, 68, 0.25);
+            color: #fff;
+        }
+
+        /* ==========================================================================
+           3. شاشة البداية (Start Screen)
+           ========================================================================== */
+        .screen {
+            position: relative;
+            z-index: 5;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .logo-emblem {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #1e3a8a 0%, #091536 70%, #020617 100%);
+            border: 4px solid var(--gold-primary);
+            box-shadow: 
+                0 0 35px rgba(251, 191, 36, 0.45),
+                inset 0 0 30px rgba(56, 189, 248, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-bottom: 28px;
+            position: relative;
+            animation: pulseGlow 3.5s infinite ease-in-out;
+        }
+
+        .logo-emblem::after {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(251, 191, 36, 0.6);
+            animation: spinSlow 28s linear infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 30px rgba(251, 191, 36, 0.4), inset 0 0 25px rgba(56, 189, 248, 0.35); }
+            50% { box-shadow: 0 0 55px rgba(251, 191, 36, 0.75), inset 0 0 40px rgba(56, 189, 248, 0.6); }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo-title {
+            font-size: 1.55rem;
+            font-weight: 900;
+            line-height: 1.35;
+            background: linear-gradient(to bottom, #fef08a, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 2;
+            padding: 0 12px;
+        }
+
+        .logo-sub {
+            font-size: 0.78rem;
+            color: #93c5fd;
+            letter-spacing: 1px;
+            margin-top: 4px;
+            z-index: 2;
+        }
+
+        .start-card {
+            background: rgba(9, 22, 58, 0.82);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            border-radius: 24px;
+            padding: 28px 32px;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        .start-card h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--gold-bright);
+        }
+
+        .start-card p {
+            color: #cbd5e1;
+            font-size: 1rem;
+            line-height: 1.65;
+            margin-bottom: 24px;
+        }
+
+        .btn-primary-gold {
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+            color: #090d16;
+            border: 2px solid #fef08a;
+            padding: 14px 36px;
+            border-radius: 999px;
+            font-family: var(--font-main);
+            font-size: 1.2rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(251, 191, 36, 0.5);
+            transition: all 0.25s ease;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary-gold:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 38px rgba(251, 191, 36, 0.8);
+        }
+
+        .btn-secondary-outline {
+            background: transparent;
+            color: var(--gold-primary);
+            border: 1.5px solid rgba(251, 191, 36, 0.55);
+            padding: 11px 28px;
+            border-radius: 999px;
+            font-family: var(--font-main);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary-outline:hover {
+            background: rgba(251, 191, 36, 0.12);
+        }
+
+        /* ==========================================================================
+           4. تخطيط شاشة اللعب الرئيسية (Main Game Arena)
+           ========================================================================== */
+        .game-layout {
+            display: grid;
+            grid-template-columns: 1fr 290px;
+            gap: 20px;
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 16px 20px 28px;
+            flex: 1;
+            align-items: center;
+        }
+
+        /* منطقة اللعب اليمنى (وسائل المساعدة + السؤال + الأجوبة) */
+        .play-arena {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 22px;
+            width: 100%;
+        }
+
+        /* شريط وسائل المساعدة (Lifelines) */
+        .lifelines-bar {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .lifeline-btn {
+            position: relative;
+            width: 82px;
+            height: 54px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #1d4ed8, #091943 80%);
+            border: 2.5px solid var(--gold-primary);
+            color: #fff;
+            font-family: var(--font-main);
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(56, 189, 248, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .lifeline-btn span.ll-icon {
+            font-size: 1.15rem;
+            line-height: 1;
+        }
+
+        .lifeline-btn span.ll-label {
+            font-size: 0.66rem;
+            color: #fde68a;
+            margin-top: 2px;
+        }
+
+        .lifeline-btn:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.06);
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 22px rgba(251, 191, 36, 0.65);
+        }
+
+        .lifeline-btn:disabled {
+            opacity: 0.38;
+            cursor: not-allowed;
+            filter: grayscale(0.7);
+            border-color: #64748b;
+        }
+
+        /* علامة X حمراء عند استخدام وسيلة المساعدة */
+        .lifeline-btn.used::after {
+            content: '✕';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ef4444;
+            font-size: 2.3rem;
+            font-weight: 900;
+            text-shadow: 0 0 8px #000;
+        }
+
+        /* شريط معلومات السؤال الحالي والمؤقت */
+        .status-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(9, 25, 67, 0.65);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 16px;
+            padding: 10px 18px;
+        }
+
+        .q-badge {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #93c5fd;
+        }
+
+        .q-badge strong {
+            color: var(--gold-bright);
+            font-size: 1.1rem;
+        }
+
+        .current-prize-pill {
+            background: rgba(251, 191, 36, 0.15);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-bright);
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           5. الصناديق السداسية المضيئة للسؤال والإجابات (Hexagonal TV Boxes)
+           ========================================================================== */
+        .hex-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        /* الخطوط الذهبية الممتدة على جانبي الصندوق كما في البرنامج */
+        .hex-wrapper::before,
+        .hex-wrapper::after {
+            content: '';
+            height: 2px;
+            flex: 1;
+            background: linear-gradient(90deg, transparent, var(--gold-primary));
+        }
+
+        .hex-wrapper::after {
+            background: linear-gradient(270deg, transparent, var(--gold-primary));
+        }
+
+        .question-box {
+            width: 94%;
+            min-height: 112px;
+            background: linear-gradient(180deg, rgba(14, 38, 99, 0.96) 0%, rgba(6, 17, 48, 0.98) 100%);
+            border-top: 2.5px solid var(--gold-primary);
+            border-bottom: 2.5px solid var(--gold-primary);
+            border-left: 3px solid var(--gold-primary);
+            border-right: 3px solid var(--gold-primary);
+            border-radius: 28px;
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+            font-weight: 800;
+            line-height: 1.55;
+            color: #ffffff;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.65),
+                inset 0 0 22px rgba(56, 189, 248, 0.25);
+            position: relative;
+        }
+
+        /* شبكة الإجابات الأربعة (أ، ب، ج، د) */
+        .answers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px 20px;
+            width: 100%;
+        }
+
+        .answer-btn {
+            position: relative;
+            width: 100%;
+            min-height: 66px;
+            background: linear-gradient(180deg, rgba(13, 35, 92, 0.94) 0%, rgba(6, 18, 52, 0.98) 100%);
+            border: 2px solid rgba(251, 191, 36, 0.75);
+            border-radius: 999px;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #f8fafc;
+            font-family: var(--font-main);
+            font-size: clamp(1rem, 1.6vw, 1.2rem);
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), inset 0 0 12px rgba(56, 189, 248, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .answer-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, rgba(29, 78, 216, 0.9) 0%, rgba(15, 42, 115, 0.95) 100%);
+            border-color: var(--gold-bright);
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.45);
+        }
+
+        .answer-btn:disabled {
+            cursor: default;
+        }
+
+        .answer-letter {
+            color: var(--gold-primary);
+            font-weight: 900;
+            font-size: 1.25rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .answer-letter::before {
+            content: '◆';
+            font-size: 0.75rem;
+            color: var(--gold-bright);
+        }
+
+        /* حالات الإجابة: تثبيت الجواب (برتقالي) / صحيح (أخضر) / خطأ (أحمر) / محذوف */
+        .answer-btn.locked {
+            background: var(--orange-lock) !important;
+            border-color: #fef08a !important;
+            color: #090d16 !important;
+            box-shadow: 0 0 28px rgba(245, 158, 11, 0.85) !important;
+            animation: pulseLock 0.7s infinite alternate;
+        }
+
+        .answer-btn.locked .answer-letter,
+        .answer-btn.locked .answer-letter::before {
+            color: #090d16 !important;
+        }
+
+        .answer-btn.correct {
+            background: var(--green-correct) !important;
+            border-color: #86efac !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 32px rgba(34, 197, 94, 0.9) !important;
+            animation: flashSuccess 0.45s ease 3;
+        }
+
+        .answer-btn.correct .answer-letter {
+            color: #fef08a !important;
+        }
+
+        .answer-btn.wrong {
+            background: var(--red-wrong) !important;
+            border-color: #fca5a5 !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 28px rgba(239, 68, 68, 0.85) !important;
+        }
+
+        .answer-btn.eliminated {
+            opacity: 0.15;
+            pointer-events: none;
+            transform: scale(0.97);
+        }
+
+        @keyframes pulseLock {
+            from { transform: scale(1); }
+            to { transform: scale(1.015); }
+        }
+
+        @keyframes flashSuccess {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.35); }
+        }
+
+        /* ==========================================================================
+           6. شجرة الجوائز المالية (15 مستوى)
+           ========================================================================== */
+        .money-ladder-panel {
+            background: rgba(5, 14, 38, 0.88);
+            border: 2px solid rgba(251, 191, 36, 0.45);
+            border-radius: 20px;
+            padding: 14px 12px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+        }
+
+        .ladder-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 4px;
+        }
+
+        .ladder-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            transition: all 0.25s ease;
+        }
+
+        /* المحطات الآمنة (السؤال 5 و 10 و 15) */
+        .ladder-item.safe-haven {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .ladder-item.passed {
+            color: #4ade80;
+            opacity: 0.78;
+        }
+
+        .ladder-item.passed::after {
+            content: '✓';
+            font-size: 0.8rem;
+            margin-right: 6px;
+        }
+
+        .ladder-item.active {
+            background: linear-gradient(90deg, #d97706, #fbbf24, #d97706);
+            color: #020617 !important;
+            font-weight: 900;
+            transform: scale(1.03);
+            box-shadow: 0 0 16px rgba(251, 191, 36, 0.7);
+        }
+
+        .ladder-num {
+            width: 26px;
+            display: inline-block;
+            opacity: 0.85;
+        }
+
+        /* ==========================================================================
+           7. النوافذ المنبثقة (رأي الجمهور، اتصال بصديق، تأكيد الجواب، النهاية)
+           ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.82);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-card {
+            background: linear-gradient(180deg, #0f2663 0%, #061130 100%);
+            border: 2px solid var(--gold-primary);
+            border-radius: 24px;
+            padding: 26px 28px;
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(251, 191, 36, 0.25);
+        }
+
+        .modal-card h2 {
+            color: var(--gold-bright);
+            font-size: 1.45rem;
+            margin-bottom: 12px;
+        }
+
+        .modal-card p {
+            color: #e2e8f0;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        /* رسم بياني لرأي الجمهور */
+        .audience-chart {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            height: 180px;
+            background: rgba(2, 6, 23, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 16px;
+            padding: 18px 14px 12px;
+            margin-bottom: 20px;
+        }
+
+        .bar-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 20%;
+            height: 100%;
+            justify-content: flex-end;
+        }
+
+        .bar-pct {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            margin-bottom: 6px;
+        }
+
+        .bar-fill {
+            width: 75%;
+            background: linear-gradient(to top, #1d4ed8, #38bdf8, #fde047);
+            border-radius: 8px 8px 0 0;
+            height: 0%;
+            transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+        }
+
+        .bar-label {
+            margin-top: 8px;
+            font-weight: 900;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        /* محاكاة الاتصال بصديق */
+        .phone-avatar {
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background: rgba(251, 191, 36, 0.18);
+            border: 2px solid var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin: 0 auto 12px;
+            animation: ringShake 0.6s infinite alternate;
+        }
+
+        @keyframes ringShake {
+            from { transform: rotate(-8deg); }
+            to { transform: rotate(8deg); }
+        }
+
+        .friend-bubble {
+            background: rgba(2, 6, 23, 0.65);
+            border-right: 4px solid var(--gold-primary);
+            border-radius: 12px;
+            padding: 14px 16px;
+            text-align: right;
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #f8fafc;
+            margin-bottom: 18px;
+        }
+
+        /* كانفاس الاحتفال بالمليون */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 150;
+        }
+
+        /* ==========================================================================
+           8. التجاوب مع الهواتف والأجهزة اللوحية (Responsive Design)
+           ========================================================================== */
+        @media (max-width: 920px) {
+            .game-layout {
+                grid-template-columns: 1fr;
+                padding: 12px 14px 24px;
+                gap: 16px;
+            }
+
+            /* تحويل شجرة الجوائز إلى شريط أفقي مضغوط في الجوال */
+            .money-ladder-panel {
+                order: -1;
+                padding: 8px 10px;
+                overflow-x: auto;
+            }
+
+            .ladder-list {
+                flex-direction: row;
+                gap: 6px;
+                width: max-content;
+            }
+
+            .ladder-item {
+                padding: 5px 10px;
+                font-size: 0.8rem;
+                border: 1px solid rgba(251, 191, 36, 0.25);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .answers-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .hex-wrapper::before,
+            .hex-wrapper::after {
+                display: none;
+            }
+
+            .question-box {
+                width: 100%;
+                padding: 16px 18px;
+                min-height: 94px;
+                border-radius: 20px;
+            }
+
+            .lifeline-btn {
+                width: 72px;
+                height: 48px;
+            }
+
+            .top-bar {
+                padding: 10px 14px;
+            }
+
+            .brand-mini span.hide-sm {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- كانفاس قصاصات الاحتفال عند الفوز -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- الشريط العلوي -->
+    <header class="top-bar">
+        <div class="brand-mini">
+            <span>💎</span>
+            <span>من سيربح المليون</span>
+        </div>
+        <div class="top-controls">
+            <button id="btn-sound" class="icon-btn" title="تفعيل أو كتم الصوت">
+                <span id="sound-icon">🔊</span>
+                <span class="hide-sm" id="sound-text">الصوت مفعل</span>
+            </button>
+            <button id="btn-walkaway" class="icon-btn danger hidden" title="الانسحاب والاحتفاظ بالمبلغ الحالي">
+                <span>🚪</span>
+                <span>انسحاب</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 1. شاشة البداية -->
+    <main id="screen-start" class="screen">
+        <div class="logo-emblem">
+            <div class="logo-title">من سيربح<br>المليون</div>
+            <div class="logo-sub">الإصدار الذهبي</div>
+        </div>
+
+        <div class="start-card">
+            <h1>هل أنت مستعد للتحدي؟</h1>
+            <p>
+                أجب عن <strong>15 سؤالاً</strong> متدرج الصعوبة للوصول إلى الجائزة الكبرى <strong>1,000,000 ريال</strong>.
+                استخدم وسائل المساعدة الأربع بحكمة، وانتبه للمحطات الآمنة!
+            </p>
+            <button id="btn-start-game" class="btn-primary-gold">ابدأ المسابقة الآن</button>
+            <button id="btn-how-to-play" class="btn-secondary-outline">قوانين اللعبة ووسائل المساعدة</button>
+        </div>
+    </main>
+
+    <!-- 2. شاشة اللعب الرئيسية -->
+    <section id="screen-game" class="game-layout hidden">
+        <!-- منطقة الأسئلة والأجوبة -->
+        <div class="play-arena">
+            <!-- شريط وسائل المساعدة -->
+            <div class="lifelines-bar">
+                <button id="ll-5050" class="lifeline-btn" title="حذف إجابتين خاطئتين">
+                    <span class="ll-icon">50:50</span>
+                    <span class="ll-label">حذف إجابتين</span>
+                </button>
+                <button id="ll-audience" class="lifeline-btn" title="تصويت الجمهور في الاستوديو">
+                    <span class="ll-icon">📊</span>
+                    <span class="ll-label">رأي الجمهور</span>
+                </button>
+                <button id="ll-phone" class="lifeline-btn" title="الاتصال بصديق خبير">
+                    <span class="ll-icon">📞</span>
+                    <span class="ll-label">اتصال بصديق</span>
+                </button>
+                <button id="ll-switch" class="lifeline-btn" title="استبدال السؤال الحالي بسؤال آخر">
+                    <span class="ll-icon">🔄</span>
+                    <span class="ll-label">تغيير السؤال</span>
+                </button>
+            </div>
+
+            <!-- معلومات المستوى الحالي -->
+            <div class="status-strip">
+                <div class="q-badge">السؤال <strong id="q-number">1</strong> من 15</div>
+                <div class="current-prize-pill">قيمة السؤال: <span id="q-value">100</span> ريال</div>
+            </div>
+
+            <!-- صندوق السؤال السداسي -->
+            <div class="hex-wrapper">
+                <div id="question-text" class="question-box">
+                    جاري تحضير السؤال...
+                </div>
+            </div>
+
+            <!-- شبكة الخيارات الأربعة -->
+            <div class="answers-grid" id="answers-container">
+                <button class="answer-btn" data-index="0">
+                    <span class="answer-letter">أ:</span>
+                    <span class="answer-text"></span>
+                </button>
+                <button class="answer-btn" data-index="1">
+                    <span class="answer-letter">ب:</span>
+                    <span class="answer-text"></span>
+                </button>
+                <button class="answer-btn" data-index="2">
+                    <span class="answer-letter">ج:</span>
+                    <span class="answer-text"></span>
+                </button>
+                <button class="answer-btn" data-index="3">
+                    <span class="answer-letter">د:</span>
+                    <span class="answer-text"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- شجرة الجوائز المالية -->
+        <aside class="money-ladder-panel">
+            <ul class="ladder-list" id="money-ladder">
+                <!-- يتم بناؤها برمجياً -->
+            </ul>
+        </aside>
+    </section>
+
+    <!-- 3. النوافذ المنبثقة التفاعلية (Modal) -->
+    <div id="modal-overlay" class="modal-backdrop hidden">
+        <div class="modal-card" id="modal-content">
+            <!-- يتم حقن المحتوى ديناميكياً -->
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. محرك المؤثرات الصوتية المدمج (Web Audio API - يعمل بدون ملفات خارجية)
+           ========================================================================== */
+        class SoundEngine {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            toggleMute() {
+                this.muted = !this.muted;
+                return this.muted;
+            }
+
+            playTone(freq, type, duration, vol = 0.15, delay = 0) {
+                if (this.muted) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime + delay;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(vol, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + duration + 0.02);
+            }
+
+            // صوت النقر الخفيف
+            click() {
+                this.playTone(520, 'sine', 0.12, 0.12);
+            }
+
+            // صوت تثبيت الإجابة (تشويق درامي)
+            lockIn() {
+                this.playTone(180, 'triangle', 0.45, 0.2, 0);
+                this.playTone(220, 'triangle', 0.55, 0.22, 0.25);
+                this.playTone(261.6, 'sine', 0.8, 0.25, 0.55);
+            }
+
+            // صوت الإجابة الصحيحة
+            correct() {
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((n, i) => {
+                    this.playTone(n, 'triangle', 0.38, 0.18, i * 0.11);
+                });
+            }
+
+            // صوت الإجابة الخاطئة
+            wrong() {
+                this.playTone(220, 'sawtooth', 0.45, 0.18, 0);
+                this.playTone(155.56, 'sawtooth', 0.75, 0.2, 0.28);
+            }
+
+            // صوت استخدام وسيلة مساعدة
+            lifeline() {
+                this.playTone(440, 'sine', 0.2, 0.15, 0);
+                this.playTone(660, 'sine', 0.25, 0.15, 0.12);
+                this.playTone(880, 'sine', 0.35, 0.15, 0.24);
+            }
+
+            // موسيقى الفوز بالمليون
+            millionWin() {
+                const fanfare = [
+                    { f: 523.25, d: 0.2, t: 0 },
+                    { f: 523.25, d: 0.2, t: 0.22 },
+                    { f: 523.25, d: 0.2, t: 0.44 },
+                    { f: 659.25, d: 0.45, t: 0.66 },
+                    { f: 587.33, d: 0.25, t: 1.15 },
+                    { f: 659.25, d: 0.25, t: 1.42 },
+                    { f: 783.99, d: 0.9, t: 1.7 }
+                ];
+                fanfare.forEach(n => this.playTone(n.f, 'triangle', n.d, 0.22, n.t));
+            }
+        }
+
+        const sound = new SoundEngine();
+
+        /* ==========================================================================
+           2. بنك الأسئلة العربية الشامل (مقسم إلى 3 مستويات صعوبة)
+           ========================================================================== */
+        const QUESTION_BANK = {
+            // المستوى السهل (الأسئلة 1 إلى 5)
+            easy: [
+                {
+                    q: "ما هو أكبر كوكب في المجموعة الشمسية؟",
+                    options: ["كوكب زحل", "كوكب المشتري", "كوكب الأرض", "كوكب المريخ"],
+                    answer: 1
+                },
+                {
+                    q: "كم عدد ألوان قوس قزح الأساسية؟",
+                    options: ["5 ألوان", "6 ألوان", "7 ألوان", "8 ألوان"],
+                    answer: 2
+                },
+                {
+                    q: "ما هي عاصمة المملكة الأردنية الهاشمية؟",
+                    options: ["إربد", "العقبة", "عمّان", "الزرقاء"],
+                    answer: 2
+                },
+                {
+                    q: "أي من هذه الحيوانات يُلقب بـ «سفينة الصحراء»؟",
+                    options: ["الحصان", "الجمل", "المها العربي", "الفهد"],
+                    answer: 1
+                },
+                {
+                    q: "ما هو الغاز الذي تحتاجه الكائنات الحية للتنفس؟",
+                    options: ["النيتروجين", "الهيدروجين", "الأكسجين", "ثاني أكسيد الكربون"],
+                    answer: 2
+                },
+                {
+                    q: "كم عدد أشهر السنة الميلادية التي تتكون من 31 يوماً؟",
+                    options: ["5 أشهر", "6 أشهر", "7 أشهر", "8 أشهر"],
+                    answer: 2
+                },
+                {
+                    q: "ما هو أطول نهر في العالم؟",
+                    options: ["نهر الأمازون", "نهر النيل", "نهر الفرات", "نهر المسيسيبي"],
+                    answer: 1
+                },
+                {
+                    q: "في أي قارة تقع دولة البرازيل؟",
+                    options: ["أوروبا", "أمريكا الشمالية", "أمريكا الجنوبية", "أفريقيا"],
+                    answer: 2
+                },
+                {
+                    q: "ما هو المعدن السائل في درجة حرارة الغرفة؟",
+                    options: ["الزئبق", "الفضة", "الألمنيوم", "النحاس"],
+                    answer: 0
+                },
+                {
+                    q: "كم عدد لاعبي فريق كرة القدم الأساسيين داخل الملعب؟",
+                    options: ["9 لاعبين", "10 لاعبين", "11 لاعباً", "12 لاعباً"],
+                    answer: 2
+                }
+            ],
+
+            // المستوى المتوسط (الأسئلة 6 إلى 10)
+            medium: [
+                {
+                    q: "من هو العالم المسلم الذي يُلقب بـ «أبي الكيمياء»؟",
+                    options: ["ابن سينا", "جابر بن حيان", "الخوارزمي", "الحسن بن الهيثم"],
+                    answer: 1
+                },
+                {
+                    q: "ما هي أكبر جزيرة في البحر الأبيض المتوسط؟",
+                    options: ["قبرص", "كريت", "صقلية", "سردينيا"],
+                    answer: 2
+                },
+                {
+                    q: "في أي عام هجري وقعت غزوة بدر الكبرى؟",
+                    options: ["السنة الأولى", "السنة الثانية", "السنة الثالثة", "السنة الرابعة"],
+                    answer: 1
+                },
+                {
+                    q: "ما هو العنصر الكيميائي الذي يُرمز له بالرمز (Au) في الجدول الدوري؟",
+                    options: ["الفضة", "الذهب", "الأرجون", "النحاس"],
+                    answer: 1
+                },
+                {
+                    q: "من هو مؤلف كتاب «مقدمة ابن خلدون»؟",
+                    options: ["عبد الرحمن بن خلدون", "ابن بطوطة", "أبو بكر الرازي", "الفارابي"],
+                    answer: 0
+                },
+                {
+                    q: "كم عدد عظام جسم الإنسان البالغ؟",
+                    options: ["196 عظمة", "206 عظمات", "216 عظمة", "226 عظمة"],
+                    answer: 1
+                },
+                {
+                    q: "ما هي اللغة الرسمية في دولة النمسا؟",
+                    options: ["الإنجليزية", "الفرنسية", "الألمانية", "الإيطالية"],
+                    answer: 2
+                },
+                {
+                    q: "أين يقع مضيق جبل طارق؟",
+                    options: ["بين إسبانيا والمغرب", "بين إيطاليا وتونس", "بين اليونان وتركيا", "بين مصر والسعودية"],
+                    answer: 0
+                },
+                {
+                    q: "ما هو اسم الصوت الذي يصدره النسر؟",
+                    options: ["صفير", "نعيب", "زئير", "هديل"],
+                    answer: 0
+                },
+                {
+                    q: "من هو الشاعر العربي الملقب بـ «أمير الشعراء»؟",
+                    options: ["حافظ إبراهيم", "أحمد شوقي", "المتنبي", "محمود درويش"],
+                    answer: 1
+                }
+            ],
+
+            // المستوى الصعب (الأسئلة 11 إلى 15 - أسئلة المليون)
+            hard: [
+                {
+                    q: "ما هو الاسم التاريخي القديم لمدينة «إسطنبول» قبل أن تُعرف بالقسطنطينية؟",
+                    options: ["بيزنطة", "أنطاكية", "سميرنا", "نيقيا"],
+                    answer: 0
+                },
+                {
+                    q: "في أي عام تمكن العالم الإنجليزي إسحاق نيوتن من نشر كتابه الشهير «الأصول الرياضية للفلسفة الطبيعية»؟",
+                    options: ["1665 م", "1687 م", "1704 م", "1727 م"],
+                    answer: 1
+                },
+                {
+                    q: "ما هو أعمق خندق محيطي معروف على وجه الكرة الأرضية؟",
+                    options: ["خندق تونغا", "خندق بورتوريكو", "خندق ماريانا", "خندق جاوة"],
+                    answer: 2
+                },
+                {
+                    q: "من هو الصحابي الجليل الذي لُقّب بـ «أمين هذه الأمة»؟",
+                    options: ["معاذ بن جبل", "أبو عبيدة بن الجراح", "سعد بن أبي وقاص", "حذيفة بن اليمان"],
+                    answer: 1
+                },
+                {
+                    q: "ما هو الفيتامين الذي يُعرف علمياً باسم «حمض الأسكوربيك»؟",
+                    options: ["فيتامين A", "فيتامين B12", "فيتامين C", "فيتامين D"],
+                    answer: 2
+                },
+                {
+                    q: "أي دولة تمتلك أكبر عدد من البحيرات الطبيعية في العالم؟",
+                    options: ["روسيا", "فنلندا", "كندا", "الولايات المتحدة"],
+                    answer: 2
+                },
+                {
+                    q: "ما هي الوحدة الفلكية المستخدمة لقياس المسافات بين النجوم وتساوي نحو 3.26 سنة ضوئية؟",
+                    options: ["الفرسخ الفلكي (بارسك)", "الوحدة الفلكية", "الثانية القوسية", "السديم الضوئي"],
+                    answer: 0
+                },
+                {
+                    q: "من هو أول من وضع أسس علم البصريات الحديث وصحح نظرية الإبصار في كتابه «المناظر»؟",
+                    options: ["البيروني", "الحسن بن الهيثم", "الكندي", "ابن رشد"],
+                    answer: 1
+                },
+                {
+                    q: "ما هي الدولة التي تقع بالكامل داخل حدود دولة إيطاليا وتُعد أقدم جمهورية دستورية في العالم؟",
+                    options: ["الفاتيكان", "موناكو", "سان مارينو", "أندورا"],
+                    answer: 2
+                },
+                {
+                    q: "كم تبلغ سرعة الضوء في الفراغ تقريباً بالكيلومتر في الثانية؟",
+                    options: ["150,000 كم/ث", "299,792 كم/ث", "340,000 كم/ث", "410,500 كم/ث"],
+                    answer: 1
+                }
+            ]
+        };
+
+        /* ==========================================================================
+           3. سلم الجوائز المالية (15 مستوى)
+           ========================================================================== */
+        const MONEY_LADDER = [
+            { level: 1,  amount: "100",       value: 100,     safe: false },
+            { level: 2,  amount: "200",       value: 200,     safe: false },
+            { level: 3,  amount: "300",       value: 300,     safe: false },
+            { level: 4,  amount: "500",       value: 500,     safe: false },
+            { level: 5,  amount: "1,000",     value: 1000,    safe: true  }, // المحطة الآمنة الأولى
+            { level: 6,  amount: "2,000",     value: 2000,    safe: false },
+            { level: 7,  amount: "4,000",     value: 4000,    safe: false },
+            { level: 8,  amount: "8,000",     value: 8000,    safe: false },
+            { level: 9,  amount: "16,000",    value: 16000,   safe: false },
+            { level: 10, amount: "32,000",    value: 32000,   safe: true  }, // المحطة الآمنة الثانية
+            { level: 11, amount: "64,000",    value: 64000,   safe: false },
+            { level: 12, amount: "125,000",   value: 125000,  safe: false },
+            { level: 13, amount: "250,000",   value: 250000,  safe: false },
+            { level: 14, amount: "500,000",   value: 500000,  safe: false },
+            { level: 15, amount: "1,000,000", value: 1000000, safe: true  }  // الجائزة الكبرى
+        ];
+
+        const LETTERS = ["أ", "ب", "ج", "د"];
+
+        /* ==========================================================================
+           4. حالة اللعبة (Game State Management)
+           ========================================================================== */
+        let gameState = {
+            currentLevel: 0, // 0 إلى 14
+            sessionQuestions: [],
+            backupQuestions: { easy: null, medium: null, hard: null },
+            isLocked: false,
+            eliminatedIndices: [],
+            lifelines: {
+                fiftyFifty: false,
+                audience: false,
+                phone: false,
+                switchQ: false
+            }
+        };
+
+        /* ==========================================================================
+           5. عناصر واجهة المستخدم (DOM Elements)
+           ========================================================================== */
+        const screenStart = document.getElementById('screen-start');
+        const screenGame = document.getElementById('screen-game');
+        const btnStartGame = document.getElementById('btn-start-game');
+        const btnHowToPlay = document.getElementById('btn-how-to-play');
+        const btnSound = document.getElementById('btn-sound');
+        const btnWalkaway = document.getElementById('btn-walkaway');
+
+        const qNumberEl = document.getElementById('q-number');
+        const qValueEl = document.getElementById('q-value');
+        const questionTextEl = document.getElementById('question-text');
+        const answerBtns = Array.from(document.querySelectorAll('.answer-btn'));
+        const moneyLadderEl = document.getElementById('money-ladder');
+
+        const ll5050Btn = document.getElementById('ll-5050');
+        const llAudienceBtn = document.getElementById('ll-audience');
+        const llPhoneBtn = document.getElementById('ll-phone');
+        const llSwitchBtn = document.getElementById('ll-switch');
+
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalContent = document.getElementById('modal-content');
+
+        /* ==========================================================================
+           6. تهيئة وبناء اللعبة (Game Initialization)
+           ========================================================================== */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function prepareSessionQuestions() {
+            const easyPool = shuffleArray(QUESTION_BANK.easy);
+            const medPool = shuffleArray(QUESTION_BANK.medium);
+            const hardPool = shuffleArray(QUESTION_BANK.hard);
+
+            // اختيار 5 أسئلة لكل مرحلة + سؤال احتياطي لوسيلة "تغيير السؤال"
+            gameState.sessionQuestions = [
+                ...easyPool.slice(0, 5),
+                ...medPool.slice(0, 5),
+                ...hardPool.slice(0, 5)
+            ];
+
+            gameState.backupQuestions = {
+                easy: easyPool[5],
+                medium: medPool[5],
+                hard: hardPool[5]
+            };
+        }
+
+        function renderMoneyLadder() {
+            moneyLadderEl.innerHTML = '';
+            MONEY_LADDER.forEach((item, idx) => {
+                const li = document.createElement('li');
+                li.className = 'ladder-item';
+                if (item.safe) li.classList.add('safe-haven');
+                if (idx < gameState.currentLevel) li.classList.add('passed');
+                if (idx === gameState.currentLevel) li.classList.add('active');
+
+                li.innerHTML = `
+                    <span><span class="ladder-num">${item.level}</span> ${item.safe ? '★' : ''}</span>
+                    <span>${item.amount} ريال</span>
+                `;
+                moneyLadderEl.appendChild(li);
+            });
+
+            // تمرير شجرة الجوائز تلقائياً في شاشات الجوال
+            const activeItem = moneyLadderEl.querySelector('.active');
+            if (activeItem && window.innerWidth <= 920) {
+                activeItem.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+        }
+
+        function startNewGame() {
+            sound.click();
+            stopConfetti();
+            gameState = {
+                currentLevel: 0,
+                sessionQuestions: [],
+                backupQuestions: { easy: null, medium: null, hard: null },
+                isLocked: false,
+                eliminatedIndices: [],
+                lifelines: {
+                    fiftyFifty: false,
+                    audience: false,
+                    phone: false,
+                    switchQ: false
+                }
+            };
+
+            prepareSessionQuestions();
+            resetLifelineButtons();
+
+            screenStart.classList.add('hidden');
+            screenGame.classList.remove('hidden');
+            btnWalkaway.classList.remove('hidden');
+            closeModal();
+
+            loadCurrentQuestion();
+        }
+
+        function resetLifelineButtons() {
+            [ll5050Btn, llAudienceBtn, llPhoneBtn, llSwitchBtn].forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('used');
+            });
+        }
+
+        function loadCurrentQuestion() {
+            const lvl = gameState.currentLevel;
+            const currentQ = gameState.sessionQuestions[lvl];
+            const ladderInfo = MONEY_LADDER[lvl];
+
+            gameState.isLocked = false;
+            gameState.eliminatedIndices = [];
+
+            qNumberEl.textContent = ladderInfo.level;
+            qValueEl.textContent = ladderInfo.amount;
+            questionTextEl.textContent = currentQ.q;
+
+            answerBtns.forEach((btn, index) => {
+                btn.disabled = false;
+                btn.className = 'answer-btn';
+                btn.querySelector('.answer-text').textContent = currentQ.options[index];
+            });
+
+            renderMoneyLadder();
+        }
+
+        /* ==========================================================================
+           7. منطق اختيار وتثبيت الإجابة (Answer Selection & Suspense)
+           ========================================================================== */
+        answerBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (gameState.isLocked) return;
+                const selectedIdx = parseInt(btn.getAttribute('data-index'), 10);
+                if (gameState.eliminatedIndices.includes(selectedIdx)) return;
+
+                handleAnswerSelection(selectedIdx);
+            });
+        });
+
+        function handleAnswerSelection(selectedIdx) {
+            gameState.isLocked = true;
+            sound.lockIn();
+
+            // تعطيل جميع الأزرار وتمييز الخيار المحدد باللون البرتقالي (تثبيت الجواب)
+            answerBtns.forEach(b => b.disabled = true);
+            const chosenBtn = answerBtns[selectedIdx];
+            chosenBtn.classList.add('locked');
+
+            const currentQ = gameState.sessionQuestions[gameState.currentLevel];
+            const isCorrect = selectedIdx === currentQ.answer;
+
+            // فترة تشويق درامية قبل كشف النتيجة (1.8 ثانية)
+            setTimeout(() => {
+                chosenBtn.classList.remove('locked');
+
+                if (isCorrect) {
+                    chosenBtn.classList.add('correct');
+                    sound.correct();
+
+                    // التحقق هل وصل للسؤال 15 (المليون)
+                    if (gameState.currentLevel === 14) {
+                        setTimeout(() => {
+                            triggerVictory();
+                        }, 1500);
+                    } else {
+                        setTimeout(() => {
+                            gameState.currentLevel++;
+                            loadCurrentQuestion();
+                        }, 1500);
+                    }
+                } else {
+                    chosenBtn.classList.add('wrong');
+                    answerBtns[currentQ.answer].classList.add('correct');
+                    sound.wrong();
+
+                    setTimeout(() => {
+                        triggerGameOver();
+                    }, 2100);
+                }
+            }, 1800);
+        }
+
+        /* ==========================================================================
+           8. وسائل المساعدة الأربع (Lifelines)
+           ========================================================================== */
+
+        // 1. حذف إجابتين (50:50)
+        ll5050Btn.addEventListener('click', () => {
+            if (gameState.isLocked || gameState.lifelines.fiftyFifty) return;
+            gameState.lifelines.fiftyFifty = true;
+            ll5050Btn.disabled = true;
+            ll5050Btn.classList.add('used');
+            sound.lifeline();
+
+            const currentQ = gameState.sessionQuestions[gameState.currentLevel];
+            const wrongIndices = [0, 1, 2, 3].filter(i => i !== currentQ.answer);
+            const toRemove = shuffleArray(wrongIndices).slice(0, 2);
+
+            gameState.eliminatedIndices = toRemove;
+            toRemove.forEach(idx => {
+                answerBtns[idx].classList.add('eliminated');
+                answerBtns[idx].disabled = true;
+            });
+        });
+
+        // 2. رأي الجمهور (Ask the Audience)
+        llAudienceBtn.addEventListener('click', () => {
+            if (gameState.isLocked || gameState.lifelines.audience) return;
+            gameState.lifelines.audience = true;
+            llAudienceBtn.disabled = true;
+            llAudienceBtn.classList.add('used');
+            sound.lifeline();
+
+            const currentQ = gameState.sessionQuestions[gameState.currentLevel];
+            const correctIdx = currentQ.answer;
+            const activeIndices = [0, 1, 2, 3].filter(i => !gameState.eliminatedIndices.includes(i));
+
+            // حساب نسب منطقية تميل للإجابة الصحيحة حسب صعوبة السؤال
+            const difficultyFactor = gameState.currentLevel < 5 ? 68 : (gameState.currentLevel < 10 ? 54 : 44);
+            const correctPct = difficultyFactor + Math.floor(Math.random() * 14);
+            let remaining = 100 - correctPct;
+
+            const percentages = [0, 0, 0, 0];
+            percentages[correctIdx] = correctPct;
+
+            const otherActive = activeIndices.filter(i => i !== correctIdx);
+            otherActive.forEach((idx, pos) => {
+                if (pos === otherActive.length - 1) {
+                    percentages[idx] = remaining;
+                } else {
+                    const share = Math.floor(Math.random() * (remaining + 1));
+                    percentages[idx] = share;
+                    remaining -= share;
+                }
+            });
+
+            showModal(`
+                <h2>📊 تصويت الجمهور في الاستوديو</h2>
+                <p>إليك نتائج تصويت الجمهور على الخيارات المتاحة:</p>
+                <div class="audience-chart">
+                    ${[0, 1, 2, 3].map(i => `
+                        <div class="bar-col">
+                            <span class="bar-pct">${percentages[i]}%</span>
+                            <div class="bar-fill" data-target="${percentages[i]}"></div>
+                            <span class="bar-label">${LETTERS[i]}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                <button class="btn-primary-gold" onclick="closeModal()">شكراً للجمهور</button>
+            `);
+
+            // تحريك الأعمدة بسلاسة بعد ظهور النافذة
+            setTimeout(() => {
+                document.querySelectorAll('.bar-fill').forEach(bar => {
+                    bar.style.height = bar.getAttribute('data-target') + '%';
+                });
+            }, 80);
+        });
+
+        // 3. اتصال بصديق (Phone a Friend)
+        llPhoneBtn.addEventListener('click', () => {
+            if (gameState.isLocked || gameState.lifelines.phone) return;
+            gameState.lifelines.phone = true;
+            llPhoneBtn.disabled = true;
+            llPhoneBtn.classList.add('used');
+            sound.lifeline();
+
+            const currentQ = gameState.sessionQuestions[gameState.currentLevel];
+            const friends = ["الدكتور طارق", "الأستاذة سلمى", "المهندس كريم", "الأستاذ سامر"];
+            const friendName = friends[Math.floor(Math.random() * friends.length)];
+
+            // الصديق يصيب بنسبة 85% في الأسئلة السهلة والمتوسطة و70% في الصعبة
+            const accuracyChance = gameState.currentLevel < 10 ? 0.85 : 0.70;
+            const activeIndices = [0, 1, 2, 3].filter(i => !gameState.eliminatedIndices.includes(i));
+            let suggestedIdx = currentQ.answer;
+
+            if (Math.random() > accuracyChance) {
+                const wrongActive = activeIndices.filter(i => i !== currentQ.answer);
+                suggestedIdx = wrongActive[Math.floor(Math.random() * wrongActive.length)];
+            }
+
+            const confidencePhrases = [
+                `أهلاً بك! سؤال رائع، أنا متأكد بنسبة كبيرة أن الإجابة الصحيحة هي <strong>(${LETTERS[suggestedIdx]}: ${currentQ.options[suggestedIdx]})</strong>.`,
+                `مرحباً صديقي! حسب معلوماتي الثقافية، الجواب الأقرب للصواب هو <strong>(${LETTERS[suggestedIdx]}: ${currentQ.options[suggestedIdx]})</strong>، بالتوفيق!`
+            ];
+            const reply = confidencePhrases[Math.floor(Math.random() * confidencePhrases.length)];
+
+            showModal(`
+                <div class="phone-avatar">📞</div>
+                <h2>اتصال مع ${friendName}</h2>
+                <div class="friend-bubble">${reply}</div>
+                <button class="btn-primary-gold" onclick="closeModal()">إنهاء المكالمة</button>
+            `);
+        });
+
+        // 4. تغيير السؤال (Switch Question)
+        llSwitchBtn.addEventListener('click', () => {
+            if (gameState.isLocked || gameState.lifelines.switchQ) return;
+            gameState.lifelines.switchQ = true;
+            llSwitchBtn.disabled = true;
+            llSwitchBtn.classList.add('used');
+            sound.lifeline();
+
+            const lvl = gameState.currentLevel;
+            const tier = lvl < 5 ? 'easy' : (lvl < 10 ? 'medium' : 'hard');
+            gameState.sessionQuestions[lvl] = gameState.backupQuestions[tier];
+
+            loadCurrentQuestion();
+        });
+
+        /* ==========================================================================
+           9. الانسحاب وشاشات النهاية والفوز
+           ========================================================================== */
+        btnWalkaway.addEventListener('click', () => {
+            if (gameState.isLocked) return;
+            sound.click();
+
+            const earned = gameState.currentLevel === 0
+                ? "0"
+                : MONEY_LADDER[gameState.currentLevel - 1].amount;
+
+            showModal(`
+                <h2>🚪 تأكيد الانسحاب</h2>
+                <p>هل ترغب فعلاً في الانسحاب الآن والاحتفاظ بمبلغ <strong>${earned} ريال</strong>؟</p>
+                <div class="modal-actions">
+                    <button class="btn-primary-gold" onclick="confirmWalkaway('${earned}')">نعم، أنسحب</button>
+                    <button class="btn-secondary-outline" onclick="closeModal()">متابعة اللعب</button>
+                </div>
+            `);
+        });
+
+        window.confirmWalkaway = function(earnedAmount) {
+            sound.correct();
+            btnWalkaway.classList.add('hidden');
+            showModal(`
+                <h2>👏 قرار حكيم!</h2>
+                <p>لقد انسحبت من المسابقة محتفظاً بمبلغ:<br>
+                <strong style="font-size: 1.8rem; color: var(--gold-bright); display:block; margin-top:10px;">${earnedAmount} ريال</strong></p>
+                <button class="btn-primary-gold" onclick="startNewGame()">العب جولة جديدة</button>
+            `);
+        };
+
+        function getGuaranteedPrize() {
+            // إذا اجتاز السؤال 10 (index >= 10) يضمن 32,000
+            if (gameState.currentLevel >= 10) return "32,000";
+            // إذا اجتاز السؤال 5 (index >= 5) يضمن 1,000
+            if (gameState.currentLevel >= 5) return "1,000";
+            return "0";
+        }
+
+        function triggerGameOver() {
+            btnWalkaway.classList.add('hidden');
+            const safeAmount = getGuaranteedPrize();
+
+            showModal(`
+                <h2>للأسف، إجابة خاطئة!</h2>
+                <p>انتهت رحلتك عند السؤال رقم <strong>${gameState.currentLevel + 1}</strong>.<br>
+                رصيدك النهائي المضمون هو:<br>
+                <strong style="font-size: 1.8rem; color: var(--gold-bright); display:block; margin-top:10px;">${safeAmount} ريال</strong></p>
+                <button class="btn-primary-gold" onclick="startNewGame()">حاول مرة أخرى</button>
+            `);
+        }
+
+        function triggerVictory() {
+            btnWalkaway.classList.add('hidden');
+            sound.millionWin();
+            startConfetti();
+
+            showModal(`
+                <h2>🏆 ألف مبروك! ربحت المليون! 🏆</h2>
+                <p>لقد أجبت بنجاح على جميع الأسئلة الـ 15 وتوّجت بطلاً للمسابقة بجائزة قدرها:<br>
+                <strong style="font-size: 2rem; color: var(--gold-bright); display:block; margin-top:12px;">1,000,000 ريال</strong></p>
+                <button class="btn-primary-gold" onclick="startNewGame()">العب مرة أخرى</button>
+            `);
+        }
+
+        /* ==========================================================================
+           10. النوافذ المنبثقة وقوانين اللعبة
+           ========================================================================== */
+        function showModal(html) {
+            modalContent.innerHTML = html;
+            modalOverlay.classList.remove('hidden');
+        }
+
+        window.closeModal = function() {
+            modalOverlay.classList.add('hidden');
+        };
+
+        btnHowToPlay.addEventListener('click', () => {
+            sound.click();
+            showModal(`
+                <h2>📜 قوانين المسابقة</h2>
+                <p style="text-align: right; font-size: 0.96rem;">
+                    • تتكون المسابقة من <strong>15 سؤالاً</strong> تتدرج في الصعوبة وصولاً إلى <strong>1,000,000 ريال</strong>.<br>
+                    • هناك <strong>محطتان آمنتان</strong>: السؤال 5 (1,000 ريال) والسؤال 10 (32,000 ريال).<br>
+                    • يمكنك <strong>الانسحاب</strong> في أي لحظة والاحتفاظ بآخر مبلغ ربحته.<br>
+                    • لديك 4 وسائل مساعدة تُستخدم مرة واحدة لكل منها: حذف إجابتين، رأي الجمهور، اتصال بصديق، وتغيير السؤال.
+                </p>
+                <button class="btn-primary-gold" onclick="closeModal()">فهمت، لنبدأ!</button>
+            `);
+        });
+
+        btnStartGame.addEventListener('click', startNewGame);
+
+        btnSound.addEventListener('click', () => {
+            const isMuted = sound.toggleMute();
+            document.getElementById('sound-icon').textContent = isMuted ? '🔇' : '🔊';
+            document.getElementById('sound-text').textContent = isMuted ? 'صامت' : 'الصوت مفعل';
+            if (!isMuted) sound.click();
+        });
+
+        /* ==========================================================================
+           11. مؤثر قصاصات الاحتفال الذهبية (Confetti Animation)
+           ========================================================================== */
+        let confettiAnimId = null;
+        function startConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#fbbf24', '#fde047', '#38bdf8', '#22c55e', '#ffffff'];
+            const pieces = Array.from({ length: 130 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                w: Math.random() * 10 + 6,
+                h: Math.random() * 6 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vy: Math.random() * 3 + 2,
+                vx: Math.random() * 2 - 1,
+                angle: Math.random() * 360,
+                spin: Math.random() * 6 - 3
+            }));
+
+            function render() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.y += p.vy;
+                    p.x += p.vx;
+                    p.angle += p.spin;
+                    if (p.y > canvas.height) p.y = -15;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.angle * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                confettiAnimId = requestAnimationFrame(render);
+            }
+            render();
+        }
+
+        function stopConfetti() {
+            if (confettiAnimId) {
+                cancelAnimationFrame(confettiAnimId);
+                confettiAnimId = null;
+            }
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('confetti-canvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
